@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MENUPRO — Smart Restaurant Management & Education Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 1. RO'YXATDAN O'TISH VA REJIM TANLASH -->
+  <div id="mp-auth-overlay" class="mp-overlay hidden">
+    <div class="mp-auth-card">
+      <div class="mp-brand">
+        <span class="mp-logo-box">MP</span>
+        <span class="mp-logo-name">MENUPRO</span>
+      </div>
+
+      <!-- Step 1: Registration -->
+      <div id="mp-step-reg">
+        <h1>MENUPRO’ga xush kelibsiz!</h1>
+        <p class="mp-sub">Aqlli restoran menyusi, buyurtmalar va ta'lim markazidan foydalanish uchun ro‘yxatdan o‘ting.</p>
+        <form id="mp-reg-form" class="mp-form-grid">
+          <div class="mp-field">
+            <label for="mp-first-name">Ism</label>
+            <input type="text" id="mp-first-name" placeholder="Masalan: Javohir" required />
+          </div>
+          <div class="mp-field">
+            <label for="mp-last-name">Familiya</label>
+            <input type="text" id="mp-last-name" placeholder="Masalan: Saidov" required />
+          </div>
+          <div class="mp-field">
+            <label for="mp-age">Yosh</label>
+            <input type="number" id="mp-age" min="10" max="99" placeholder="21" required />
+          </div>
+          <div class="mp-field">
+            <label for="mp-phone">Telefon raqam</label>
+            <input type="tel" id="mp-phone" placeholder="+998 90 123 45 67" required />
+          </div>
+          <button type="submit" class="mp-btn mp-btn-primary mp-btn-block">Davom etish →</button>
+        </form>
+      </div>
+
+      <!-- Step 2: Day / Night Theme -->
+      <div id="mp-step-theme" class="hidden">
+        <h1>Kunduzgi yoki tungi rejimni tanlang</h1>
+        <p class="mp-sub">Interfeys ranglarini o‘zingizga mos rejimda sozlang.</p>
+        <div class="mp-theme-grid">
+          <div class="mp-theme-card selected" data-theme-pick="light">
+            <div class="mp-theme-sample light-sample">
+              <div class="sample-head"></div>
+              <div class="sample-grid"><span></span><span></span></div>
+            </div>
+            <h3>☀️ Kunduzgi rejim</h3>
+            <p>Oq, och ko‘k va yashil ranglar.</p>
+          </div>
+          <div class="mp-theme-card" data-theme-pick="dark">
+            <div class="mp-theme-sample dark-sample">
+              <div class="sample-head"></div>
+              <div class="sample-grid"><span></span><span></span></div>
+            </div>
+            <h3>🌙 Tungi rejim</h3>
+            <p>Qora, to‘q kulrang va binafsha ranglar.</p>
+          </div>
+        </div>
+        <button id="mp-finish-auth" class="mp-btn mp-btn-primary mp-btn-block" style="margin-top: 22px;">
+          Platformani boshlash ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASOSIY ILOVA -->
+  <div id="mp-shell" class="mp-shell hidden">
+    <!-- SIDEBAR -->
+    <aside id="mp-sidebar" class="mp-sidebar">
+      <div class="mp-sidebar-top">
+        <div class="mp-brand">
+          <span class="mp-logo-box">MP</span>
+          <span class="mp-logo-name">MENUPRO</span>
+        </div>
+        <button id="mp-close-nav" class="mp-icon-btn mobile-only" aria-label="Menyuni yopish">✕</button>
+      </div>
+
+      <nav class="mp-nav">
+        <button class="mp-nav-item active" data-panel="dashboard">
+          <span>🍽️</span>
+          <span>Restoran Dashboard</span>
+        </button>
+        <button class="mp-nav-item" data-panel="qr-menu">
+          <span>📱</span>
+          <span>QR Menu</span>
+        </button>
+        <button class="mp-nav-item" data-panel="learning">
+          <span>🎓</span>
+          <span>Ta'lim bo‘limi</span>
+          <span class="mp-nav-badge">800</span>
+        </button>
+        <button class="mp-nav-item" data-panel="stats">
+          <span>📊</span>
+          <span>Statistika</span>
+        </button>
+        <button class="mp-nav-item" data-panel="profile">
+          <span>👤</span>
+          <span>Profil</span>
+        </button>
+      </nav>
+
+      <div class="mp-sidebar-foot">
+        <div class="mp-xp-box">
+          <div class="mp-xp-top">
+            <span id="mp-sb-level" class="mp-level-pill">Level 1</span>
+            <strong id="mp-sb-xp">0 XP</strong>
+          </div>
+          <div class="mp-bar">
+            <div id="mp-sb-xp-fill" class="mp-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button id="mp-theme-btn" class="mp-btn mp-btn-outline mp-btn-block">
+          <span id="mp-theme-icon">🌙</span>
+          <span id="mp-theme-label">Tungi rejim</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="mp-main">
+      <!-- TOPBAR -->
+      <header class="mp-topbar">
+        <div class="mp-top-left">
+          <button id="mp-open-nav" class="mp-icon-btn mobile-only" aria-label="Menyuni ochish">☰</button>
+          <div>
+            <h2 id="mp-greeting">Salom, Foydalanuvchi!</h2>
+            <p class="mp-muted">MENUPRO — Smart Restaurant Management & Learning Center (Demo)</p>
+          </div>
+        </div>
+        <div class="mp-top-right">
+          <button class="mp-pill" data-jump-panel="dashboard">
+            <span>🛒</span>
+            <strong id="mp-top-cart-count">0 ta</strong>
+          </button>
+          <div class="mp-pill">
+            <span>⚡</span>
+            <strong id="mp-top-xp">0 XP</strong>
+          </div>
+          <button class="mp-avatar-btn" data-jump-panel="profile" title="Profil">
+            <img id="mp-top-avatar" src="" alt="Avatar" />
+          </button>
+        </div>
+      </header>
+
+      <!-- 1. RESTORAN DASHBOARD (KATALOG, QIDIRUV, SAVATCHA, BUYURTMALAR TARIXI) -->
+      <main id="panel-dashboard" class="mp-panel active">
+        <div class="mp-dashboard-split">
+          <!-- Left: Menu Search, Categories & Dishes -->
+          <div>
+            <section class="mp-card mp-search-card">
+              <div class="mp-sec-head">
+                <div>
+                  <span class="mp-tag">SMART RESTORAN • DEMO BUYURTMALAR</span>
+                  <h1>Taomlar katalogi</h1>
+                </div>
+              </div>
+              <div class="mp-search-row">
+                <input type="text" id="mp-dish-search" placeholder="Taom yoki ichimlik nomini qidiring..." />
+                <button id="mp-reset-dish-filter" class="mp-btn mp-btn-outline">Tozalash</button>
+              </div>
+              <div id="mp-category-tabs" class="mp-cat-tabs"></div>
+            </section>
+
+            <div class="mp-sec-head" style="margin-top: 20px;">
+              <h3>Menyu taomlari</h3>
+              <span id="mp-dishes-count" class="mp-tag">0 ta mahsulot</span>
+            </div>
+            <div id="mp-dishes-grid" class="mp-dishes-grid"></div>
+          </div>
+
+          <!-- Right: Savatcha (Cart) & Umumiy narx -->
+          <aside class="mp-card mp-cart-panel">
+            <div class="mp-sec-head">
+              <h3>🛒 Savatcha</h3>
+              <span id="mp-cart-items-badge" class="mp-tag">0 ta</span>
+            </div>
+
+            <div id="mp-cart-items" class="mp-cart-list"></div>
+
+            <div class="mp-cart-summary">
+              <div class="mp-sum-line">
+                <span>Mahsulotlar soni:</span>
+                <strong id="mp-cart-qty-total">0 dona</strong>
+              </div>
+              <div class="mp-sum-line">
+                <span>Xizmat haqi (Demo 5%):</span>
+                <strong id="mp-cart-service-fee">0 so‘m</strong>
+              </div>
+              <div class="mp-sum-line mp-total-line">
+                <span>Umumiy narx:</span>
+                <strong id="mp-cart-grand-total">0 so‘m</strong>
+              </div>
+            </div>
+
+            <div class="mp-field" style="margin: 14px 0;">
+              <label for="mp-table-select">Stol raqami yoki buyurtma turi</label>
+              <select id="mp-table-select">
+                <option value="Stol #01">Stol #01 (Zal)</option>
+                <option value="Stol #04">Stol #04 (Zal)</option>
+                <option value="Stol #07">Stol #07 (Terrasa)</option>
+                <option value="Olib ketish (Takeaway)">Olib ketish (Takeaway)</option>
+              </select>
+            </div>
+
+            <button id="mp-checkout-btn" class="mp-btn mp-btn-primary mp-btn-block">
+              Buyurtma berish (Demo, +40 XP) ✓
+            </button>
+          </aside>
+        </div>
+
+        <!-- Buyurtmalar tarixi -->
+        <section class="mp-card" style="margin-top: 26px;">
+          <div class="mp-sec-head">
+            <div>
+              <h3>🧾 Buyurtmalar tarixi</h3>
+              <p class="mp-muted">Demo rejimda rasmiylashtirilgan barcha buyurtmalar</p>
+            </div>
+            <span id="mp-orders-count" class="mp-tag">0 ta buyurtma</span>
+          </div>
+          <div class="mp-table-wrap">
+            <table class="mp-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Restoran / Joy</th>
+                  <th>Tarkibi</th>
+                  <th>Sana va vaqt</th>
+                  <th>Jami summa</th>
+                  <th>Holat</th>
+                </tr>
+              </thead>
+              <tbody id="mp-orders-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- 2. QR MENU BO'LIMI -->
+      <main id="panel-qr-menu" class="mp-panel">
+        <div class="mp-sec-head">
+          <div>
+            <h2>📱 QR Menu ko‘rinishi va Demo QR kod yaratish</h2>
+            <p class="mp-muted">Har bir restoran uchun QR menyu ko‘rinishini ko‘ring yoki yangi demo QR kod yarating (+25 XP).</p>
+          </div>
+        </div>
+
+        <div class="mp-qr-layout">
+          <section class="mp-card">
+            <h3>Restoran va QR kod sozlamalari</h3>
+            <form id="mp-qr-form" class="mp-form-grid" style="margin-top: 14px;">
+              <div class="mp-field full-span">
+                <label for="mp-qr-restaurant">Restoran tanlang</label>
+                <select id="mp-qr-restaurant">
+                  <option value="MENUPRO Grill & Burger House">MENUPRO Grill & Burger House</option>
+                  <option value="Napoli Artisan Pizza & Lavash">Napoli Artisan Pizza & Lavash</option>
+                  <option value="Seoul Sweet & Drink Lounge">Seoul Sweet & Drink Lounge</option>
+                </select>
+              </div>
+              <div class="mp-field">
+                <label for="mp-qr-table">Stol / Zona kodi</label>
+                <input type="text" id="mp-qr-table" value="TABLE-12" required />
+              </div>
+              <div class="mp-field">
+                <label for="mp-qr-lang">Menyu tili</label>
+                <select id="mp-qr-lang">
+                  <option value="O‘zbekcha (UZ)">O‘zbekcha (UZ)</option>
+                  <option value="English (EN)">English (EN)</option>
+                  <option value="한국어 (KO)">한국어 (KO)</option>
+                </select>
+              </div>
+              <button type="submit" class="mp-btn mp-btn-primary mp-btn-block full-span">
+                Demo QR kod yaratish (+25 XP)
+              </button>
+            </form>
+
+            <div class="mp-qr-preview-box" style="margin-top: 20px;">
+              <div id="mp-qr-matrix" class="mp-qr-matrix" aria-label="Demo QR kod"></div>
+              <div>
+                <span class="mp-tag">DEMO QR KOD</span>
+                <h4 id="mp-qr-res-title" style="margin-top: 6px;">MENUPRO Grill & Burger House</h4>
+                <p id="mp-qr-meta-text" class="mp-muted">Stol: TABLE-12 • Til: O‘zbekcha (UZ)</p>
+                <p id="mp-qr-url-text" class="mp-qr-code-str">https://menupro.demo/qr/table-12</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- QR Menu ko'rinishi -->
+          <section class="mp-card">
+            <div class="mp-sec-head">
+              <div>
+                <h3>Telefon QR Menu ko‘rinishi</h3>
+                <p class="mp-muted">Mehmon QR kodni skanerlasa ko‘radigan tezkor menyu</p>
+              </div>
+              <span class="mp-tag">LIVE PREVIEW</span>
+            </div>
+            <div id="mp-qr-mobile-menu" class="mp-qr-menu-list"></div>
+          </section>
+        </div>
+      </main>
+
+      <!-- 3. TA'LIM BO'LIMI (LEARNING CENTER: 8 FAN x 100 TEST = 800 TEST) -->
+      <main id="panel-learning" class="mp-panel">
+        <div id="mp-lc-catalog">
+          <div class="mp-sec-head">
+            <div>
+              <h2>🎓 Learning Center (8 fan × 100 test)</h2>
+              <p class="mp-muted">Matematika, Ingliz tili, Koreys tili, Fizika, Kimyo, Tarix, Informatika va Ona tili — har birida 100 tadan test (+25 XP).</p>
+            </div>
+          </div>
+          <div id="mp-lc-subjects-grid" class="mp-subjects-grid"></div>
+        </div>
+
+        <div id="mp-lc-runner" class="hidden">
+          <div class="mp-quiz-head mp-card">
+            <button id="mp-lc-back" class="mp-btn mp-btn-outline">← Fanlarga qaytish</button>
+            <div class="mp-quiz-title">
+              <span id="mp-lc-icon" class="mp-emoji-lg">📐</span>
+              <div>
+                <h3 id="mp-lc-title">Matematika</h3>
+                <p id="mp-lc-progress" class="mp-muted">0 / 100 test bajarildi</p>
+              </div>
+            </div>
+            <div class="mp-filter-group">
+              <button class="mp-chip active" data-lc-filter="all">Barchasi (100)</button>
+              <button class="mp-chip" data-lc-filter="unsolved">Ishlanmagan</button>
+              <button class="mp-chip" data-lc-filter="solved">Ishlangan</button>
+            </div>
+          </div>
+
+          <div class="mp-quiz-grid">
+            <div class="mp-card">
+              <h4>Testlar xaritasi (1–100)</h4>
+              <div id="mp-lc-num-grid" class="mp-num-grid"></div>
+            </div>
+
+            <div class="mp-card">
+              <div class="mp-q-top">
+                <span id="mp-lc-q-num" class="mp-tag">Test #1 / 100</span>
+                <span id="mp-lc-q-badge" class="mp-badge-muted">Yangi</span>
+              </div>
+              <h3 id="mp-lc-q-text" class="mp-q-text"></h3>
+              <div id="mp-lc-q-options" class="mp-q-options"></div>
+              <div id="mp-lc-q-feedback" class="mp-q-feedback hidden"></div>
+              <div class="mp-q-actions">
+                <button id="mp-lc-prev" class="mp-btn mp-btn-outline">← Oldingi</button>
+                <button id="mp-lc-check" class="mp-btn mp-btn-primary">Javobni tekshirish</button>
+                <button id="mp-lc-next" class="mp-btn mp-btn-outline">Keyingi →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- 4. STATISTIKA -->
+      <main id="panel-stats" class="mp-panel">
+        <div class="mp-sec-head">
+          <div>
+            <h2>📊 Statistika va Natijalar</h2>
+            <p class="mp-muted">Kunlik vazifalar, haftalik darslar, test natijalari va to‘plangan ballar</p>
+          </div>
+        </div>
+
+        <div class="mp-kpi-grid">
+          <div class="mp-card mp-kpi">
+            <span class="mp-kpi-icon">✅</span>
+            <div>
+              <p class="mp-muted">Kunlik vazifalar</p>
+              <h2 id="mp-st-daily">0</h2>
+            </div>
+          </div>
+          <div class="mp-card mp-kpi">
+            <span class="mp-kpi-icon">📖</span>
+            <div>
+              <p class="mp-muted">Haftalik darslar</p>
+              <h2 id="mp-st-weekly">0</h2>
+            </div>
+          </div>
+          <div class="mp-card mp-kpi">
+            <span class="mp-kpi-icon">🎯</span>
+            <div>
+              <p class="mp-muted">Test natijalari</p>
+              <h2 id="mp-st-accuracy">0%</h2>
+            </div>
+          </div>
+          <div class="mp-card mp-kpi">
+            <span class="mp-kpi-icon">⚡</span>
+            <div>
+              <p class="mp-muted">Jami ballar (XP)</p>
+              <h2 id="mp-st-xp">0 XP</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="mp-two-cols" style="margin-top: 22px;">
+          <section class="mp-card">
+            <h3>7 kunlik faollik grafigi</h3>
+            <p class="mp-muted" style="margin-bottom: 14px;">Kunlik bajarilgan test va buyurtma/QR vazifalar</p>
+            <div id="mp-activity-chart" class="mp-chart"></div>
+          </section>
+
+          <section class="mp-card">
+            <h3>Level darajasi va fanlar progressi</h3>
+            <p class="mp-muted" style="margin-bottom: 14px;">Har 200 XP — yangi Level</p>
+            <div class="mp-level-banner">
+              <span id="mp-st-lvl-emoji" class="mp-emoji-lg">🌱</span>
+              <div>
+                <h4 id="mp-st-lvl-title">Level 1 — Boshlang‘ich</h4>
+                <p id="mp-st-lvl-sub" class="mp-muted">Keyingi levelga 200 XP qoldi</p>
+              </div>
+            </div>
+            <div class="mp-bar lg" style="margin: 14px 0;">
+              <div id="mp-st-lvl-fill" class="mp-bar-fill" style="width: 0%"></div>
+            </div>
+            <div id="mp-st-sub-bars" class="mp-bars-list"></div>
+          </section>
+        </div>
+      </main>
+
+      <!-- 5. PROFIL -->
+      <main id="panel-profile" class="mp-panel">
+        <div class="mp-sec-head">
+          <div>
+            <h2>👤 Profil Sozlamalari</h2>
+            <p class="mp-muted">Avatar tanlang, galereyadan rasm yuklang va profil ma'lumotlarini tahrirlang</p>
+          </div>
+        </div>
+
+        <div class="mp-two-cols">
+          <section class="mp-card mp-profile-center">
+            <div class="mp-avatar-upload">
+              <img id="mp-prof-avatar" src="" alt="Profil rasmi" class="mp-prof-avatar-lg" />
+              <label for="mp-prof-file" class="mp-gallery-pill">🖼️ Galereyadan rasm yuklash</label>
+              <input type="file" id="mp-prof-file" accept="image/*" class="hidden" />
+            </div>
+            <h2 id="mp-prof-name">Foydalanuvchi</h2>
+            <p id="mp-prof-info" class="mp-muted">+998 90 000 00 00 • 21 yosh</p>
+
+            <div class="mp-xp-box" style="margin: 18px 0; text-align: left;">
+              <div class="mp-xp-top">
+                <strong id="mp-prof-level">Level 1</strong>
+                <span id="mp-prof-xp-text">0 / 200 XP</span>
+              </div>
+              <div class="mp-bar">
+                <div id="mp-prof-xp-fill" class="mp-bar-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <p class="mp-muted" style="margin-bottom: 10px;">Tayyor avatarlar:</p>
+              <div id="mp-avatar-presets" class="mp-avatar-grid"></div>
+            </div>
+          </section>
+
+          <section class="mp-card">
+            <h3>Profil ma'lumotlarini tahrirlash</h3>
+            <form id="mp-prof-form" class="mp-form-grid" style="margin-top: 16px;">
+              <div class="mp-field">
+                <label for="mp-edit-fname">Ism</label>
+                <input type="text" id="mp-edit-fname" required />
+              </div>
+              <div class="mp-field">
+                <label for="mp-edit-lname">Familiya</label>
+                <input type="text" id="mp-edit-lname" required />
+              </div>
+              <div class="mp-field">
+                <label for="mp-edit-age">Yosh</label>
+                <input type="number" id="mp-edit-age" min="10" max="99" required />
+              </div>
+              <div class="mp-field">
+                <label for="mp-edit-phone">Telefon raqam</label>
+                <input type="tel" id="mp-edit-phone" required />
+              </div>
+              <div class="mp-form-actions full-span">
+                <button type="submit" class="mp-btn mp-btn-primary">Saqlash</button>
+                <button type="button" id="mp-reset-data" class="mp-btn mp-btn-danger">Ma'lumotlarni tozalash</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="mp-toasts" class="mp-toasts"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
